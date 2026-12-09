@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -22,6 +23,7 @@
       transform: translateX(-50%);
     }
   }
+
   --animate-scroll: scroll 20s linear infinite;
 
   @keyframes fade-in-up {
@@ -29,6 +31,7 @@
       opacity: 0;
       transform: translateY(20px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
@@ -39,10 +42,12 @@
     from {
       transform: rotate(0deg);
     }
+
     to {
       transform: rotate(360deg);
     }
   }
+
   --animate-logo-spin: logo-spin 20s linear infinite;
 }
 
@@ -61,10 +66,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
     @apply font-inter text-foreground bg-background;
+    overflow-x: hidden;
+    width: 100%;
   }
 }
 
@@ -187,6 +195,7 @@
 
 @utility fade-up {
   @apply opacity-0 translate-y-5 transition-all duration-600 ease-out;
+
   &.visible {
     @apply opacity-100 translate-y-0;
   }
@@ -210,22 +219,23 @@
     bottom: 0;
     inset-inline: 0;
     height: 43%;
-    background: linear-gradient(
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 1) 100%
-    );
+    background: linear-gradient(rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 1) 100%);
   }
 }
 
 /* Hero Background Animations */
 @keyframes float {
+
   0%,
   100% {
     transform: translate(0, 0) scale(1);
   }
+
   33% {
     transform: translate(30px, -30px) scale(1.1);
   }
+
   66% {
     transform: translate(-20px, 20px) scale(0.9);
   }
@@ -235,3 +245,59 @@
 .dg-scroll-lock {
   overflow: hidden !important;
 }
+
+/* Handwritten Font Utility */
+.font-caveat {
+  font-family: 'Caveat', cursive, -apple-system, sans-serif !important;
+}
+
+/* 3D Strip Perspective Container */
+.perspective-container {
+  perspective: 1200px;
+  perspective-origin: center center;
+}
+
+/* Infinite Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-smooth {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 45s linear infinite;
+}
+
+.animate-marquee-smooth:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-smooth {
+    animation: none;
+    overflow-x: auto;
+  }
+}
+
+/* Hand-drawn SVG stroke-dashoffset draw animation */
+@keyframes draw-arrow {
+  0% {
+    stroke-dashoffset: 120;
+    opacity: 0.3;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-draw-arrow {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 0;
+  animation: draw-arrow 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
